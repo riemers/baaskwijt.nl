@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Poes kwijt? Rustig. Lees dit eerst. · baaskwijt.nl</title>
+  <meta name="description" content="Je poes is niet kwijt. Je poes is een poes. Het officiële stappenplan voor iedereen die op het punt staat een vermist-bericht in de buurtapp te zetten.">
+  <meta name="theme-color" content="#ff5a1f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://baaskwijt.nl/">
+  <meta property="og:title" content="Poes kwijt? Lees dit eerst. 🐈">
+  <meta property="og:description" content="Het officiële stappenplan voordat je wéér een vermist-bericht in de buurtapp zet. Spoiler: hij zit in de schuur.">
+  <meta property="og:image" content="https://baaskwijt.nl/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ticker -->
+  <div class="ticker" aria-label="Laatste nieuws uit de buurtapp">
+    <div class="ticker__track">
+      <span>🚨 BREAKING: poes gesignaleerd in schuur</span>
+      <span>✦ Poes "gevonden", bleek andere poes</span>
+      <span>✦ Buurvrouw geeft al 3 jaar stiekem tonijn, ontkent alles</span>
+      <span>✦ Kater Henk heeft officieel 4 adressen</span>
+      <span>✦ Vermiste poes lag op de wasmand, onder de was</span>
+      <span>✦ "Hij doet dit nóóit" — zei eigenaar voor de 38e keer</span>
+      <span>🚨 BREAKING: poes gesignaleerd in schuur</span>
+      <span>✦ Poes "gevonden", bleek andere poes</span>
+      <span>✦ Buurvrouw geeft al 3 jaar stiekem tonijn, ontkent alles</span>
+      <span>✦ Kater Henk heeft officieel 4 adressen</span>
+      <span>✦ Vermiste poes lag op de wasmand, onder de was</span>
+      <span>✦ "Hij doet dit nóóit" — zei eigenaar voor de 38e keer</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="baaskwijt.nl">
+      <span class="nav__paw">🐾</span> baas<em>kwijt</em>.nl
+    </a>
+    <nav class="nav__links" aria-label="Secties">
+      <a href="#stappenplan">Stappenplan</a>
+      <a href="#radar">Radar</a>
+      <a href="#isditm">Is dit 'm?</a>
+      <a href="#buurtapp">Buurtapp</a>
+      <a href="#tafel">Tafel</a>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" aria-pressed="true" title="Geluid aan/uit">
+      <span class="on">🔊 Miauw aan</span><span class="off">🔇 Stil</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="floaty" data-depth="0.6" style="--x:8%;--y:18%">🐟</span>
+        <span class="floaty" data-depth="1.2" style="--x:86%;--y:14%">🧶</span>
+        <span class="floaty" data-depth="0.9" style="--x:78%;--y:72%">📦</span>
+        <span class="floaty" data-depth="1.5" style="--x:12%;--y:78%">🐭</span>
+        <span class="floaty" data-depth="0.4" style="--x:48%;--y:6%">✨</span>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="kicker">Officiële mededeling · Buurt-crisiscentrum</p>
+          <h1 class="hero__title">
+            <span class="line">Poes</span>
+            <span class="line"><s>kwijt</s><span class="scribble">buiten.</span></span>
+          </h1>
+          <p class="hero__lede">
+            Rustig. Adem in. Adem uit. <strong>Je poes is niet kwijt.</strong>
+            Je poes is <em>een poes</em>. Lees deze pagina helemaal door
+            vóórdat je wéér een bericht in de buurtapp zet.
+          </p>
+          <div class="hero__ctas">
+            <button class="btn btn--hot" id="panicBtn">😱 Ik ben in paniek</button>
+            <a class="btn btn--ghost" href="#stappenplan">Toon het stappenplan ↓</a>
+          </div>
+          <p class="hero__hint">Psst. Aai de poes. Je weet dat je het wilt.</p>
+        </div>
+
+        <div class="hero__cat">
+          <div class="cat-stage" id="heroCat" role="button" tabindex="0" aria-label="Aai de poes"></div>
+          <div class="purr">
+            <div class="purr__label"><span>Spinmeter</span><span id="purrPct">0%</span></div>
+            <div class="purr__bar"><div class="purr__fill" id="purrFill"></div></div>
+            <p class="purr__status" id="purrStatus">Poes is neutraal. Zoals altijd.</p>
+          </div>
+        </div>
+      </div>
+      <span class="hidden-cat" data-hc="1" style="right:4%;bottom:-6px"></span>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="strip" aria-hidden="true">
+      <div class="strip__track">
+        <span>hij zit in de schuur</span><span>★</span><span>hij zit in de schuur</span><span>★</span><span>hij zit in de schuur</span><span>★</span><span>hij zit in de schuur</span><span>★</span><span>hij zit in de schuur</span><span>★</span><span>hij zit in de schuur</span><span>★</span>
+      </div>
+    </div>
+
+    <!-- STAPPENPLAN -->
+    <section class="section" id="stappenplan">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 1</p>
+        <h2>Het officiële <em>stappenplan</em></h2>
+        <p class="section__sub">Tik op een kaart. Doe wat er staat. Pas daarna mag je iets posten. Misschien.</p>
+      </div>
+      <div class="steps">
+        <button class="step" style="--c:var(--lime)">
+          <span class="step__inner">
+            <span class="step__front"><b>01</b><span>Kijk in de schuur.</span><i>tik om te draaien</i></span>
+            <span class="step__back">Nee, níét even snel vanuit de deuropening. Ga erin. Kijk achter de fietsen. Hij ziet jou al lang.</span>
+          </span>
+        </button>
+        <button class="step" style="--c:var(--pink)">
+          <span class="step__inner">
+            <span class="step__front"><b>02</b><span>Check de wasmand.</span><i>tik om te draaien</i></span>
+            <span class="step__back">En de kast. En de doos waar de nieuwe stofzuiger in zat. En de oven (grapje, maar check 'm toch even).</span>
+          </span>
+        </button>
+        <button class="step" style="--c:var(--sky)">
+          <span class="step__inner">
+            <span class="step__front"><b>03</b><span>Rammel met de brokjes.</span><i>tik om te draaien</i></span>
+            <span class="step__back">97% van alle "vermiste" poezen materialiseert binnen 4 seconden na het rammelen. Wetenschap.</span>
+          </span>
+        </button>
+        <button class="step" style="--c:var(--lilac)">
+          <span class="step__inner">
+            <span class="step__front"><b>04</b><span>Wacht vier uur.</span><i>tik om te draaien</i></span>
+            <span class="step__back">Hij is twee straten verderop en doet alsof hij een tijger is. Gun hem dat. Jij gaat toch ook weleens naar de kroeg.</span>
+          </span>
+        </button>
+        <button class="step" style="--c:var(--orange)">
+          <span class="step__inner">
+            <span class="step__front"><b>05</b><span>Vraag de buren.</span><i>tik om te draaien</i></span>
+            <span class="step__back">Specifiek Ans van nummer 14. Ans geeft tonijn. Ans weet alles. Ans zegt niks.</span>
+          </span>
+        </button>
+        <button class="step" style="--c:var(--cream-2)">
+          <span class="step__inner">
+            <span class="step__front"><b>06</b><span>Pas dan posten.</span><i>tik om te draaien</i></span>
+            <span class="step__back">Mét recente foto. Niet die van 2014 met kerstmuts. En zet "GEVONDEN" erbij als hij terug is. Ja, ook als het na 20 minuten is.</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="treats card">
+        <div>
+          <h3>Stap 3, maar dan interactief</h3>
+          <p>Rammel met de zak. Op je telefoon mag je ook écht schudden.</p>
+          <button class="btn btn--hot" id="treatBtn">🛍️ Rammel met de brokjeszak</button>
+          <p class="treats__count" id="treatCount">Gerammeld: 0 keer · Poezen verschenen: 0</p>
+        </div>
+        <div class="treats__stage" id="treatStage" aria-live="polite"></div>
+      </div>
+      <span class="hidden-cat hidden-cat--left" data-hc="2" style="left:-4px;top:38%"></span>
+    </section>
+
+    <!-- RADAR -->
+    <section class="section section--dark" id="radar">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 2 · Technologie</p>
+        <h2>Kattenradar <em>3000</em>™</h2>
+        <p class="section__sub">Militaire precisie. Gebouwd door een poes. Vul je straat of postcode in.</p>
+      </div>
+      <div class="radar-wrap">
+        <form class="radar-form" id="radarForm" autocomplete="off">
+          <input id="radarInput" type="text" placeholder="bijv. Wilgenlaan 14 of 1234 AB" aria-label="Straat of postcode">
+          <button class="btn btn--lime" type="submit">Scan de buurt</button>
+        </form>
+        <div class="radar" id="radar" aria-hidden="true">
+          <div class="radar__sweep"></div>
+          <div class="radar__ring r1"></div><div class="radar__ring r2"></div><div class="radar__ring r3"></div>
+          <div class="radar__blips" id="radarBlips"></div>
+          <div class="radar__you">JIJ</div>
+        </div>
+        <div class="radar-result" id="radarResult" aria-live="polite">
+          <p class="mono">STATUS: wacht op invoer…</p>
+        </div>
+      </div>
+      <span class="hidden-cat" data-hc="3" style="right:6%;top:-30px"></span>
+    </section>
+
+    <!-- IS DIT 'M -->
+    <section class="section" id="isditm">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 3 · Herkenning</p>
+        <h2>Is dit <em>'m?</em></h2>
+        <p class="section__sub">Elke dag worden er 400 poezen "gevonden" in de buurtapp. Eens kijken of die van jou ertussen zit.</p>
+      </div>
+      <div class="matcher">
+        <div class="matcher__deck" id="deck"></div>
+        <div class="matcher__controls">
+          <button class="btn btn--round btn--no" id="noBtn" aria-label="Nee, niet mijn poes">✕</button>
+          <button class="btn btn--round btn--yes" id="yesBtn" aria-label="Ja, dat is 'm">♥</button>
+        </div>
+        <p class="matcher__stat" id="matchStat">Bekeken: 0 · Uw poes: nog steeds 0</p>
+        <p class="matcher__tip">Swipe of gebruik ← → op je toetsenbord.</p>
+      </div>
+    </section>
+
+    <!-- BUURTAPP -->
+    <section class="section section--pink" id="buurtapp">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 4 · Een reconstructie</p>
+        <h2>Ondertussen in <em>de buurtapp</em></h2>
+        <p class="section__sub">Gebaseerd op ware gebeurtenissen. Alle gebeurtenissen. Elke zomer.</p>
+      </div>
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__header">
+          <span class="phone__avatar">🏘️</span>
+          <div><b>Buurtwacht De Wilgenhof 🚨</b><small>148 leden · 3 aan het typen</small></div>
+        </div>
+        <div class="phone__chat" id="chat"></div>
+        <form class="phone__input" id="chatForm" autocomplete="off">
+          <input id="chatInput" type="text" placeholder="Typ een bericht aan de buurt…" aria-label="Bericht aan de buurt">
+          <button type="submit" aria-label="Verstuur">➤</button>
+        </form>
+      </div>
+      <span class="hidden-cat hidden-cat--left" data-hc="4" style="left:-4px;bottom:20%"></span>
+    </section>
+
+    <!-- TAFEL -->
+    <section class="section" id="tafel">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 5 · Trainingsprogramma</p>
+        <h2>Gooi het <em>van de tafel</em></h2>
+        <p class="section__sub">Leer denken als je poes. Tik op een spullen om ze er met je poot af te meppen. Oogcontact houden is optioneel maar aanbevolen.</p>
+      </div>
+      <div class="table-game card">
+        <div class="table-game__top">
+          <div class="rank"><small>Jouw rang</small><b id="rank">Stagiair Huisdier</b></div>
+          <div class="score"><small>Gesloopt</small><b id="smashCount">0</b></div>
+          <button class="btn btn--ghost btn--sm" id="resetTable">Baas zet alles terug</button>
+        </div>
+        <div class="table" id="table"></div>
+        <div class="table__surface"></div>
+        <div class="table__legs"><span></span><span></span></div>
+      </div>
+      <span class="hidden-cat" data-hc="5" style="right:3%;top:30px"></span>
+    </section>
+
+    <!-- LASER -->
+    <section class="section section--dark" id="laser">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 6 · Fitness</p>
+        <h2>Het <em>rode stipje</em></h2>
+        <p class="section__sub">Beweeg in het vak. Zij zullen het nooit vangen. Zij zullen het nooit opgeven. Net als jij met de buurtapp.</p>
+      </div>
+      <div class="laser-arena" id="arena">
+        <p class="laser-arena__hint" id="arenaHint">Beweeg hier je muis of vinger ✦</p>
+      </div>
+      <div class="laser-controls">
+        <button class="btn btn--lime btn--sm" id="addChaser">+ Nog een poes</button>
+        <button class="btn btn--ghost btn--sm desktop-only" id="fullLaser">🔴 Laser over de hele pagina</button>
+        <span class="mono small" id="chaseStat">Achtervolgers: 2 · Gevangen: 0 (natuurlijk)</span>
+      </div>
+    </section>
+
+    <!-- GENERATOR -->
+    <section class="section" id="generator">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 7 · Toch posten?</p>
+        <h2>De <em>paniekpost</em>-generator</h2>
+        <p class="section__sub">Als je het tóch niet kunt laten: doe het dan goed. Vul in, druk op de knop, kopieer, schaam je.</p>
+      </div>
+      <div class="gen card">
+        <form class="gen__form" id="genForm" autocomplete="off">
+          <label>Naam van de poes<input id="gName" type="text" placeholder="Snoesje" maxlength="30"></label>
+          <label>Kleur
+            <select id="gColor">
+              <option>cyperse</option><option>rode</option><option>zwarte</option><option>grijze</option>
+              <option>zwart-witte</option><option>lapjes</option><option>"grijs-ish, soms bruin"</option>
+            </select>
+          </label>
+          <label>Hoe lang al "weg"?
+            <select id="gTime">
+              <option>12 minuten</option><option>een half uur</option><option>sinds het ontbijt</option><option>2 uur</option><option>sinds gisteravond</option>
+            </select>
+          </label>
+          <button class="btn btn--hot" type="submit">Genereer paniek ✨</button>
+        </form>
+        <div class="gen__out">
+          <div class="post" id="postOut">
+            <div class="post__head"><span class="post__av">😿</span><div><b>Jij</b><small>Zojuist · 🌍 Openbaar</small></div></div>
+            <p id="postText">Hier komt jouw meesterwerk. Vul links iets in.</p>
+          </div>
+          <div class="gen__actions">
+            <button class="btn btn--ghost btn--sm" id="copyPost">📋 Kopieer</button>
+            <button class="btn btn--ghost btn--sm" id="againPost">🎲 Nog dramatischer</button>
+          </div>
+        </div>
+      </div>
+      <span class="hidden-cat hidden-cat--left" data-hc="6" style="left:-4px;top:20%"></span>
+    </section>
+
+    <!-- STATS -->
+    <section class="section section--orange" id="cijfers">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 8 · Harde data</p>
+        <h2>De <em>cijfers</em> liegen niet</h2>
+        <p class="section__sub">Verzameld door een onafhankelijk onderzoeksbureau, bestaande uit één kater die op een laptop sliep.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="97">0</b><span>%</span><p>zat gewoon in de schuur</p></div>
+        <div class="stat"><b data-count="2">0</b><span>%</span><p>zat bij de buren, want betere brokjes</p></div>
+        <div class="stat"><b data-count="1">0</b><span>%</span><p>was nooit weg, het was een andere poes</p></div>
+        <div class="stat"><b data-count="4812">0</b><span></span><p>vermist-posts in jouw buurtapp dit jaar</p></div>
+        <div class="stat"><b data-count="38">0</b><span>×</span><p>"hij doet dit echt nóóit" per eigenaar</p></div>
+        <div class="stat"><b data-count="0">0</b><span></span><p>poezen die zich hier iets van aantrekken</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section__head">
+        <p class="kicker">Hoofdstuk 9</p>
+        <h2>Veelgestelde <em>vragen</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Mijn poes is al twee uur weg. Moet ik de politie bellen?</summary><p>Nee. Je poes is al sinds 2019 elke dag twee uur weg. Je merkt het alleen vandaag pas.</p></details>
+        <details><summary>Maar hij komt NOOIT zo laat thuis!</summary><p>Hij heeft geen horloge. Hij heeft ook geen agenda. Hij heeft wel een tweede gezin op nummer 22.</p></details>
+        <details><summary>Moet ik een foto meesturen?</summary><p>Ja, graag eentje waarop je poes herkenbaar is. Dus niet die wazige van 2014 met kerstmuts, en ook niet die waar alleen een staart uit een doos steekt.</p></details>
+        <details><summary>Waarom heeft iemand mij deze link gestuurd?</summary><p>Omdat iemand van je houdt. En omdat die iemand ook lid is van de buurtapp. En moe is.</p></details>
+        <details><summary>Hij is gevonden! Moet ik dat ook melden?</summary><p>JA. Zet "GEVONDEN" in je bericht. In hoofdletters. Anders loopt de halve wijk morgen nog met een zaklamp door de bosjes.</p></details>
+        <details><summary>Oké, maar wat als mijn poes écht kwijt is?</summary><p>Dan, serieus: zet hem op "vermist" bij je chipregistratie, meld hem bij een dierenzoekdienst zoals Amivedi, bel de dierenambulance en lokale asiels, en hang ouderwetse briefjes op. En check de schuur nog één keer. Sterkte. 💛</p></details>
+      </div>
+    </section>
+
+    <!-- SHARE -->
+    <section class="share">
+      <h2>Ken je iemand die zijn poes <em>"kwijt"</em> is?</h2>
+      <p>Natuurlijk ken je die. Het is zomer.</p>
+      <button class="btn btn--hot btn--big" id="shareBtn">📤 Stuur deze link door</button>
+      <p class="mono small" id="shareMsg"></p>
+      <span class="hidden-cat" data-hc="7" style="right:10%;bottom:-6px"></span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Er zijn geen poezen kwijtgeraakt bij het maken van deze website. Eén was wel even weg, maar die zat in de schuur.</p>
+    <p class="mono small">baaskwijt.nl · satire · gemaakt met liefde, ergernis en een spinnende kat op het toetsenbord</p>
+  </footer>
+
+  <!-- Global UI -->
+  <button class="hc-badge" id="hcBadge" title="Verstopte poezen">🐾 <span id="hcCount">0</span>/7 verstopt</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="walker" id="walker" aria-hidden="true"></div>
+  <div class="scratches" id="scratches" aria-hidden="true"></div>
+  <div class="rain" id="rain" aria-hidden="true"></div>
+  <div class="laser-dot" id="laserDot" aria-hidden="true"></div>
+
+  <dialog class="modal" id="panicModal">
+    <div class="modal__inner">
+      <p class="kicker">Paniekprotocol</p>
+      <h3 id="panicTitle">Oké. Eerst ademen.</h3>
+      <div class="breathe" id="breathe"><span>adem in</span></div>
+      <p id="panicText">Volg de cirkel. In… en uit. Je poes is waarschijnlijk op dit moment ergens heel tevreden aan het slapen.</p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" id="panicNext">Ik adem. En nu?</button>
+        <button class="btn btn--hot" id="panicClose">Ik ga in de schuur kijken</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="winModal">
+    <div class="modal__inner">
+      <p class="kicker">Prestatie ontgrendeld</p>
+      <h3>Alle 7 verstopte poezen gevonden! 🏆</h3>
+      <p>Jij bent officieel beter in poezen vinden dan de hele buurtapp bij elkaar. Misschien moet jij die groep gaan beheren.</p>
+      <div class="modal__actions"><button class="btn btn--hot" id="winClose">Ik ben een held</button></div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
