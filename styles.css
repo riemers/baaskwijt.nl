@@ -383,3 +383,9 @@ body.laser-mode .laser-dot{display:block}
   .step,.step__inner{min-height:150px}
   .step__front span{font-size:1.6rem}
 }
+.gh{display:inline-flex;align-items:center;gap:.8rem;margin:1.6rem auto 1.2rem;max-width:min(92vw,560px);text-align:left;text-decoration:none;
+  border:2.5px solid var(--lime);border-radius:18px;padding:.9rem 1.1rem;color:var(--cream);transition:transform .15s,background .2s,color .2s;box-shadow:4px 4px 0 var(--lime)}
+.gh svg{flex:none}
+.gh b{color:var(--lime)}
+.gh:hover{transform:translate(-2px,-2px) rotate(-1deg);background:var(--lime);color:var(--ink)}
+.gh:hover b{color:var(--ink)}
