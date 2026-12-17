@@ -1,0 +1,72 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Kopie van ByteWork/projecten renovate/default.json: Renovate kan vanuit riemers niet bij die privé-repo. Pas ze samen aan.",
+  "extends": [
+    "config:recommended",
+    ":timezone(Europe/Amsterdam)",
+    ":semanticCommitsDisabled"
+  ],
+  "schedule": [
+    "before 9am on monday"
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "minimumReleaseAge": "3 days",
+  "platformAutomerge": false,
+  "automergeSchedule": [
+    "after 9am and before 4pm every weekday"
+  ],
+  "rebaseWhen": "behind-base-branch",
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "lek"
+    ],
+    "schedule": [
+      "at any time"
+    ],
+    "minimumReleaseAge": null,
+    "automerge": true
+  },
+  "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 9am on monday"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Patches samen in één PR; die gaat vanzelf live als CI groen is.",
+      "matchUpdateTypes": [
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "patches",
+      "automerge": true
+    },
+    {
+      "description": "Minor-updates samen in één PR, mergen doe je zelf.",
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "kleine updates"
+    },
+    {
+      "description": "Bij 0.x is een minor een grote stap: niet vanzelf.",
+      "matchCurrentVersion": "/^v?0\\./",
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Grote updates pas als je ze aanvinkt in het Dependency Dashboard-issue.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
