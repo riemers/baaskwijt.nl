@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Kopie van ByteWork/projecten renovate/default.json: Renovate kan vanuit riemers niet bij die privé-repo. Pas ze samen aan.",
+  "description": "Kopie van ByteWork/projecten renovate/default.json + renovate/automerge.json: Renovate kan vanuit riemers niet bij die privé-repo. Pas ze samen aan.",
   "extends": [
     "config:recommended",
     ":timezone(Europe/Amsterdam)",
@@ -37,7 +37,7 @@
   },
   "packageRules": [
     {
-      "description": "Patches samen in één PR; die gaat vanzelf live als CI groen is.",
+      "description": "Patches samen in één PR.",
       "matchUpdateTypes": [
         "patch",
         "pin",
@@ -54,7 +54,7 @@
       "groupName": "kleine updates"
     },
     {
-      "description": "Bij 0.x is een minor een grote stap: niet vanzelf.",
+      "description": "Bij 0.x is een patch soms een grote stap: niet vanzelf.",
       "matchCurrentVersion": "/^v?0\\./",
       "matchUpdateTypes": [
         "patch"
