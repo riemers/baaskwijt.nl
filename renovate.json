@@ -14,7 +14,7 @@
   "minimumReleaseAge": "3 days",
   "platformAutomerge": false,
   "automergeSchedule": [
-    "after 1am and before 6am every weekday"
+    "after 1am and before 5am every weekday"
   ],
   "rebaseWhen": "behind-base-branch",
   "vulnerabilityAlerts": {
